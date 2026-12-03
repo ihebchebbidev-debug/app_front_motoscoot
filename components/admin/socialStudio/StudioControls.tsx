@@ -12,9 +12,11 @@ export const Section: React.FC<{ title: string; tag?: string; children: React.Re
 
 export const Slider: React.FC<{ def: ControlDef; value: number; onChange: (v: number) => void; disabled?: boolean; hint?: string }> = ({ def, value, onChange, disabled, hint }) => {
   const id = useId();
+  const hintId = useId();
+  const showHint = disabled && !!hint; // why it is off, in plain sight (a tooltip never shows on touch)
   return (
-    <div className={disabled ? 'opacity-50' : ''}>
-      <label htmlFor={id} className="flex items-center justify-between text-xs font-semibold text-slate-700">
+    <div>
+      <label htmlFor={id} className={`flex items-center justify-between text-xs font-semibold text-slate-700 ${disabled ? 'opacity-50' : ''}`}>
         <span>{def.label}</span>
         <output htmlFor={id} className="tabular-nums font-bold text-slate-900">{value} {def.unit}</output>
       </label>
@@ -26,10 +28,11 @@ export const Slider: React.FC<{ def: ControlDef; value: number; onChange: (v: nu
         step={def.step}
         value={value}
         disabled={disabled}
-        title={hint}
+        aria-describedby={showHint ? hintId : undefined}
         onChange={(e) => onChange(Number(e.target.value))}
         className="w-full accent-orange-600"
       />
+      {showHint && <p id={hintId} className="text-xs text-slate-600">{hint}</p>}
     </div>
   );
 };
