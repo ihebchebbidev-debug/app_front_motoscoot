@@ -57,8 +57,10 @@ const SideSource: React.FC<{
     : side.record ? `Fiche catalogue${side.record.updated_at ? ` · mise à jour le ${new Date(side.record.updated_at).toLocaleDateString('fr-FR')}` : ''}` : '';
 
   return (
-    <fieldset className="rounded-xl border border-slate-200 p-3 space-y-2">
-      <legend className="px-1 text-xs font-black text-slate-900">Véhicule {tag}</legend>
+    // A thin rule above each vehicle instead of a box inside the section's card (no card in a card).
+    <div className="border-t border-slate-200 pt-3">
+    <fieldset className="min-w-0 space-y-2">
+      <legend className="text-xs font-black text-slate-900">Véhicule {tag}</legend>
       <Field label={`Source du véhicule ${tag}`}>
         {(id) => (
           <select id={id} className={inputCls} value={side.mode} onChange={(e) => dispatch({ type: 'setSideMode', side: i, mode: e.target.value as VehicleSide['mode'] })}>
@@ -118,6 +120,7 @@ const SideSource: React.FC<{
         </div>
       )}
     </fieldset>
+    </div>
   );
 };
 
