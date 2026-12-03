@@ -28,7 +28,7 @@ export const Slider: React.FC<{ def: ControlDef; value: number; onChange: (v: nu
         disabled={disabled}
         title={hint}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="w-full accent-orange-600"
+        className="w-full accent-primary-600"
       />
     </div>
   );
@@ -36,7 +36,7 @@ export const Slider: React.FC<{ def: ControlDef; value: number; onChange: (v: nu
 
 export const Toggle: React.FC<{ label: string; checked: boolean; onChange: (v: boolean) => void; disabled?: boolean }> = ({ label, checked, onChange, disabled }) => (
   <label className={`flex items-center gap-2 text-sm text-slate-700 ${disabled ? 'opacity-50' : ''}`}>
-    <input type="checkbox" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} className="w-4 h-4 accent-orange-600" />
+    <input type="checkbox" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} className="w-4 h-4 accent-primary-600" />
     {label}
   </label>
 );
@@ -52,7 +52,7 @@ export const Field: React.FC<{ label: string; children: (id: string) => React.Re
   );
 };
 
-export const inputCls = 'w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 read-only:bg-slate-50 read-only:text-slate-600 disabled:bg-slate-50';
+export const inputCls = 'w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500 read-only:bg-slate-50 read-only:text-slate-600 disabled:bg-slate-50';
 
 export const ColorField: React.FC<{ label: string; value: string; onChange: (v: string) => void }> = ({ label, value, onChange }) => (
   <Field label={label}>
@@ -68,7 +68,7 @@ export const ColorField: React.FC<{ label: string; value: string; onChange: (v: 
 export const SmallButton: React.FC<React.ButtonHTMLAttributes<HTMLButtonElement> & { tone?: 'primary' | 'plain' | 'danger' }> = ({ tone = 'plain', className = '', ...rest }) => {
   // hover: mouse only (hoverOnlyWhenSupported); enabled:active: = under the finger, on touch too.
   const tones = {
-    primary: 'bg-orange-600 text-white hover:bg-orange-700 enabled:active:bg-orange-800 border-orange-600',
+    primary: 'bg-primary-600 text-white hover:bg-primary-700 enabled:active:bg-primary-800 border-primary-600',
     plain: 'bg-white text-slate-800 hover:bg-slate-50 enabled:active:bg-slate-100 border-slate-300',
     danger: 'bg-white text-red-700 hover:bg-red-50 enabled:active:bg-red-100 border-red-200',
   } as const;
@@ -76,7 +76,7 @@ export const SmallButton: React.FC<React.ButtonHTMLAttributes<HTMLButtonElement>
     <button
       type="button"
       {...rest}
-      className={`inline-flex items-center justify-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-bold transition duration-100 ease-out enabled:active:scale-[0.97] motion-reduce:enabled:active:scale-100 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 ${tones[tone]} ${className}`}
+      className={`inline-flex items-center justify-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-bold transition duration-100 ease-out enabled:active:scale-[0.97] motion-reduce:enabled:active:scale-100 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${tones[tone]} ${className}`}
     />
   );
 };

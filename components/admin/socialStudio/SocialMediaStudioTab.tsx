@@ -349,7 +349,7 @@ const SocialMediaStudioTab: React.FC<{ data?: StudioDataAdapter }> = ({ data = m
       {confirmDialog}
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
         <div>
-          <h2 className="text-xl font-black text-slate-900">Social Media Studio <span className="text-orange-600">V3.18</span></h2>
+          <h2 className="text-xl font-black text-slate-900">Social Media Studio <span className="text-primary-600">V3.18</span></h2>
           <p className="text-sm text-slate-600">Visuels prêts à publier à partir des données réelles du site. Export PNG / JSON, aucune publication automatique.</p>
         </div>
         <div role="tablist" aria-label="Modules" className="inline-flex rounded-xl border border-slate-200 bg-white p-1">
@@ -360,7 +360,7 @@ const SocialMediaStudioTab: React.FC<{ data?: StudioDataAdapter }> = ({ data = m
               type="button"
               aria-selected={state.module === key}
               onClick={() => dispatch({ type: 'setModule', module: key })}
-              className={`px-3 py-1.5 rounded-lg text-left transition duration-100 ease-out active:scale-[0.98] motion-reduce:active:scale-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 ${state.module === key ? 'bg-orange-600 text-white active:bg-orange-700' : 'text-slate-700 hover:bg-slate-50 active:bg-slate-100'}`}
+              className={`px-3 py-1.5 rounded-lg text-left transition duration-100 ease-out active:scale-[0.98] motion-reduce:active:scale-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${state.module === key ? 'bg-primary-600 text-white active:bg-primary-700' : 'text-slate-700 hover:bg-slate-50 active:bg-slate-100'}`}
             >
               <span className="block text-sm font-bold">{label}</span>
             </button>
@@ -470,7 +470,7 @@ const SocialMediaStudioTab: React.FC<{ data?: StudioDataAdapter }> = ({ data = m
           <button
             type="button"
             onClick={showPreview}
-            className="flex min-h-11 min-w-0 items-center gap-2.5 rounded-lg pr-2 text-left transition-colors duration-100 active:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
+            className="flex min-h-11 min-w-0 items-center gap-2.5 rounded-lg pr-2 text-left transition-colors duration-100 active:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
           >
             <canvas
               ref={thumbRef}
